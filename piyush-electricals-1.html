@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piyush Electricals & Hardware</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F5C400;
+    --orange: #E8600A;
+    --green: #2E7D32;
+    --dark: #0C0C0C;
+    --mid: #141414;
+    --card: #181818;
+    --border: #262626;
+    --text: #ECECEC;
+    --muted: #777;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 52px;
+    background: rgba(12,12,12,0.94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .logo-icon svg { width: 20px; height: 20px; }
+
+  .logo-words { line-height: 1; }
+  .logo-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: #fff;
+  }
+  .logo-main span { color: var(--yellow); }
+  .logo-sub {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  nav ul { display: flex; gap: 32px; list-style: none; }
+  nav ul li a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--yellow); }
+
+  .nav-call {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--yellow);
+    color: var(--dark);
+    padding: 9px 22px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: transform 0.2s, background 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .nav-call:hover { background: #fff; transform: translateY(-2px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 130px 52px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(245,196,0,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(46,125,50,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,196,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,196,0,0.03) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .hero-left { position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(245,196,0,0.35);
+    background: rgba(245,196,0,0.07);
+    color: var(--yellow);
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px;
+    background: var(--yellow);
+    border-radius: 50%;
+    animation: blink 2s infinite;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(54px, 6.5vw, 88px);
+    line-height: 0.93;
+    letter-spacing: 2px;
+    color: #fff;
+    animation: fadeUp 0.5s 0.08s ease both;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--yellow);
+    background: linear-gradient(90deg, var(--yellow), #ffaa00, var(--yellow));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .hero-desc {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #999;
+    margin-top: 22px;
+    max-width: 480px;
+    animation: fadeUp 0.5s 0.16s ease both;
+  }
+
+  .hero-desc strong { color: var(--text); font-weight: 600; }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    margin-top: 36px;
+    animation: fadeUp 0.5s 0.24s ease both;
+  }
+
+  .btn-primary {
+    background: var(--yellow);
+    color: var(--dark);
+    padding: 13px 30px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    background: #ffe040;
+    box-shadow: 0 8px 24px rgba(245,196,0,0.25);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    padding: 13px 30px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 52px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.5s 0.32s ease both;
+  }
+
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    color: var(--yellow);
+    line-height: 1;
+  }
+  .stat-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  /* HERO RIGHT VISUAL */
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 480px;
+    animation: fadeIn 0.8s 0.4s ease both;
+  }
+
+  .visual-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(245,196,0,0.12);
+  }
+  .vr1 { width: 420px; height: 420px; animation: spin 30s linear infinite; }
+  .vr2 { width: 310px; height: 310px; animation: spin 20s linear infinite reverse; border-color: rgba(46,125,50,0.12); }
+  .vr3 { width: 200px; height: 200px; animation: spin 14s linear infinite; border-color: rgba(232,96,10,0.15); }
+
+  .vr1::before {
+    content: '';
+    position: absolute;
+    top: -4px; left: 50%;
+    width: 8px; height: 8px;
+    background: var(--yellow);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+  .vr2::before {
+    content: '';
+    position: absolute;
+    top: -4px; left: 50%;
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  .visual-center {
+    position: relative;
+    z-index: 5;
+    width: 140px; height: 140px;
+    background: linear-gradient(135deg, #1e1e1e, #111);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 0 60px rgba(245,196,0,0.12), inset 0 0 30px rgba(0,0,0,0.5);
+  }
+
+  .vc-icon { font-size: 40px; animation: float 3s ease-in-out infinite; }
+  .vc-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--yellow);
+  }
+
+  /* floating cards */
+  .float-card {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: float 4s ease-in-out infinite;
+    min-width: 140px;
+  }
+  .fc1 { top: 60px; left: 10px; animation-delay: 0s; }
+  .fc2 { top: 60px; right: 10px; animation-delay: 1s; }
+  .fc3 { bottom: 60px; left: 20px; animation-delay: 2s; }
+  .fc4 { bottom: 60px; right: 20px; animation-delay: 1.5s; }
+
+  .fc-icon { font-size: 22px; }
+  .fc-name { font-size: 13px; font-weight: 600; letter-spacing: 0.5px; }
+  .fc-sub { font-size: 11px; color: var(--muted); }
+
+  /* ── CATEGORY STRIP ── */
+  .cat-strip {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .cat-item {
+    flex: 1;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-right: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .cat-item:last-child { border-right: none; }
+  .cat-item:hover { background: rgba(245,196,0,0.05); }
+  .cat-item:hover .ci-name { color: var(--yellow); }
+
+  .ci-emoji { font-size: 24px; }
+  .ci-name { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; }
+  .ci-count { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 88px 52px; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-label::before {
+    content: '';
+    width: 28px; height: 2px;
+    background: var(--yellow);
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 4vw, 54px);
+    letter-spacing: 2px;
+    line-height: 1;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.6;
+    margin-bottom: 52px;
+  }
+
+  /* ── PRODUCTS ── */
+  #products { background: var(--mid); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .prod-card {
+    background: var(--card);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .prod-card:hover { background: #202020; }
+
+  .prod-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--yellow);
+    transition: height 0.3s ease;
+  }
+  .prod-card:hover::before { height: 100%; }
+
+  .prod-cat-icon { font-size: 44px; margin-bottom: 20px; display: block; }
+
+  .prod-cat-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .prod-cat-hindi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 13px;
+    color: var(--yellow);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .prod-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .prod-items li {
+    font-size: 14px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .prod-card:hover .prod-items li { color: #aaa; }
+
+  .prod-items li::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--yellow);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .prod-tag {
+    display: inline-block;
+    margin-top: 20px;
+    background: rgba(245,196,0,0.1);
+    border: 1px solid rgba(245,196,0,0.2);
+    color: var(--yellow);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    text-transform: uppercase;
+  }
+
+  /* ── WHY US ── */
+  #why { background: var(--dark); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .why-card {
+    padding: 32px 28px;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .why-card:hover { border-color: rgba(245,196,0,0.4); transform: translateY(-4px); }
+
+  .why-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: rgba(245,196,0,0.08);
+    line-height: 1;
+    position: absolute;
+    top: 12px; right: 20px;
+  }
+
+  .why-icon { font-size: 32px; margin-bottom: 16px; }
+  .why-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1.5px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .why-text { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--mid);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-bg-box {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  .about-bg-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--yellow), var(--orange), var(--green));
+  }
+
+  .about-center {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .about-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 96px;
+    color: rgba(245,196,0,0.12);
+    line-height: 1;
+    display: block;
+  }
+
+  .about-tagline {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 20px;
+    color: var(--text);
+    margin-top: -20px;
+    font-weight: 600;
+  }
+
+  .about-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    justify-content: center;
+  }
+
+  .chip {
+    background: rgba(245,196,0,0.08);
+    border: 1px solid rgba(245,196,0,0.2);
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    text-transform: uppercase;
+  }
+
+  .about-text { font-size: 16px; line-height: 1.75; color: #999; }
+  .about-text strong { color: var(--text); font-weight: 600; }
+
+  .about-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .about-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: #aaa;
+  }
+  .about-list li::before {
+    content: '✓';
+    color: var(--yellow);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--dark); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+
+  .c-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .c-card:hover { border-color: rgba(245,196,0,0.35); }
+
+  .c-icon {
+    width: 48px; height: 48px;
+    background: rgba(245,196,0,0.1);
+    border: 1px solid rgba(245,196,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .c-title { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .c-val { font-size: 17px; font-weight: 600; color: var(--text); }
+  .c-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+  /* CONTACT FORM */
+  .contact-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 40px 36px;
+  }
+
+  .contact-form h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .contact-form p { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+
+  input, textarea, select {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 16px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    resize: vertical;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--yellow); }
+  input::placeholder, textarea::placeholder { color: #444; }
+
+  select option { background: var(--dark); }
+
+  .form-submit {
+    width: 100%;
+    background: var(--yellow);
+    color: var(--dark);
+    padding: 14px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .form-submit:hover { background: #ffe040; transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--mid);
+    border-top: 1px solid var(--border);
+    padding: 40px 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: #fff;
+  }
+  .footer-logo span { color: var(--yellow); }
+
+  .footer-links { display: flex; gap: 28px; list-style: none; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; letter-spacing: 1px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--yellow); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: #444;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── LANGUAGE SWITCHER ── */
+  .lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: 2px;
+  }
+  .lang-btn {
+    padding: 6px 12px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    text-transform: uppercase;
+  }
+  .lang-btn.active {
+    background: var(--yellow);
+    color: var(--dark);
+  }
+  .lang-btn:hover:not(.active) { color: var(--yellow); }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-btn {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    width: 58px; height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    z-index: 400;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: float 3s ease-in-out infinite;
+  }
+  .wa-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  .wa-btn svg { width: 28px; height: 28px; fill: #fff; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 110px 24px 60px; }
+    .hero-visual { display: none; }
+    section { padding: 64px 24px; }
+    .products-grid { grid-template-columns: 1fr; gap: 0; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    #about { grid-template-columns: 1fr; padding: 64px 24px; gap: 40px; }
+    .about-visual { height: 280px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
+    .cat-strip { flex-wrap: wrap; }
+    .cat-item { flex: 1 1 45%; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0C0C0C" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    </div>
+    <div class="logo-words">
+      <div class="logo-main">Piyush <span>Electricals</span></div>
+      <div class="logo-sub">& Hardware</div>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#products" id="nav-products">Products</a></li>
+    <li><a href="#why" id="nav-why">Why Us</a></li>
+    <li><a href="#about" id="nav-about">About</a></li>
+    <li><a href="#contact" id="nav-contact">Contact</a></li>
+  </ul>
+  <a href="tel:+919887234327" class="nav-call">
+    📞 Call Now
+  </a>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('hi')">हि</button>
+    <button class="lang-btn" onclick="setLang('hl')">HIN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span id="hero-badge-text">Trusted Local Store</span>
+    </div>
+
+    <h1 id="hero-title">
+      Piyush<br>
+      <em>Electricals</em><br>
+      & Hardware
+    </h1>
+
+    <p class="hero-desc" id="hero-desc">
+      <strong>Bijli, Paani, aur Khet</strong> — teen zaroortein, ek chhatt ke neeche.<br>
+      Electrical fittings se lekar irrigation systems tak, sab kuch milega yahan.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary" id="btn-products">
+        🔌 Products Dekhein
+      </a>
+      <a href="#contact" class="btn-outline" id="btn-contact">
+        📞 Sampark Karein
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">500+</div>
+        <div class="stat-lbl" id="stat-l1">Products</div>
+      </div>
+      <div>
+        <div class="stat-val">10+</div>
+        <div class="stat-lbl" id="stat-l2">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-val">3</div>
+        <div class="stat-lbl" id="stat-l3">Categories</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="visual-ring vr1"></div>
+    <div class="visual-ring vr2"></div>
+    <div class="visual-ring vr3"></div>
+
+    <div class="float-card fc1">
+      <span class="fc-icon">💡</span>
+      <div>
+        <div class="fc-name">Electrical</div>
+        <div class="fc-sub">Bulbs, Wires & more</div>
+      </div>
+    </div>
+
+    <div class="float-card fc2">
+      <span class="fc-icon">🚿</span>
+      <div>
+        <div class="fc-name">Plumbing</div>
+        <div class="fc-sub">Pipes & fittings</div>
+      </div>
+    </div>
+
+    <div class="float-card fc3">
+      <span class="fc-icon">🌾</span>
+      <div>
+        <div class="fc-name">Agriculture</div>
+        <div class="fc-sub">Drip & Sprinklers</div>
+      </div>
+    </div>
+
+    <div class="float-card fc4">
+      <span class="fc-icon">🔧</span>
+      <div>
+        <div class="fc-name">Hardware</div>
+        <div class="fc-sub">Tools & fittings</div>
+      </div>
+    </div>
+
+    <div class="visual-center">
+      <span class="vc-icon">⚡</span>
+      <span class="vc-label">Quality</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY STRIP -->
+<div class="cat-strip">
+  <a href="#products" class="cat-item">
+    <span class="ci-emoji">⚡</span>
+    <div>
+      <div class="ci-name" id="cs1">Electrical</div>
+      <div class="ci-count">Bulbs, Wires, Switches</div>
+    </div>
+  </a>
+  <a href="#products" class="cat-item">
+    <span class="ci-emoji">🚿</span>
+    <div>
+      <div class="ci-name" id="cs2">Plumbing</div>
+      <div class="ci-count">Pipes, Taps, Fittings</div>
+    </div>
+  </a>
+  <a href="#products" class="cat-item">
+    <span class="ci-emoji">🌾</span>
+    <div>
+      <div class="ci-name" id="cs3">Agriculture</div>
+      <div class="ci-count">Drip, Sprinklers, Pipes</div>
+    </div>
+  </a>
+  <a href="#contact" class="cat-item">
+    <span class="ci-emoji">📍</span>
+    <div>
+      <div class="ci-name" id="cs4">Visit Store</div>
+      <div class="ci-count">Mon–Sun, Open Daily</div>
+    </div>
+  </a>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-label" id="sec-label1">Hamare Products</div>
+  <h2 class="section-title" id="sec-title1">Teen Categories, Ek Dukaan</h2>
+  <p class="section-desc" id="sec-desc1">Ghar se khet tak, har zaroorat ke liye premium quality products available hain.</p>
+
+  <div class="products-grid">
+    <!-- Electrical -->
+    <div class="prod-card">
+      <span class="prod-cat-icon">⚡</span>
+      <div class="prod-cat-name" id="cat1-name">Electrical Essentials</div>
+      <span class="prod-cat-hindi" id="cat1-hindi">बिजली का सामान</span>
+      <ul class="prod-items">
+        <li>LED Bulbs & Tube Lights</li>
+        <li>Wires & Cables (all gauges)</li>
+        <li>Switches & Sockets</li>
+        <li>MCBs & Distribution Boards</li>
+        <li>Fans (ceiling, table, exhaust)</li>
+        <li>Conduit Pipes & Fittings</li>
+        <li>Meters & Testing Tools</li>
+      </ul>
+      <span class="prod-tag">Top Brands Available</span>
+    </div>
+
+    <!-- Plumbing -->
+    <div class="prod-card">
+      <span class="prod-cat-icon">🚿</span>
+      <div class="prod-cat-name" id="cat2-name">Water & Plumbing</div>
+      <span class="prod-cat-hindi" id="cat2-hindi">पाइप और नल का सामान</span>
+      <ul class="prod-items">
+        <li>CPVC / PVC / UPVC Pipes</li>
+        <li>Taps, Valves & Ball Cocks</li>
+        <li>Water Tanks & Connectors</li>
+        <li>Shower Sets & Bathroom Fittings</li>
+        <li>Water Pumps & Motors</li>
+        <li>Sealants & Plumber Tape</li>
+        <li>Pipe Clamps & Bends</li>
+      </ul>
+      <span class="prod-tag">All Pipe Sizes</span>
+    </div>
+
+    <!-- Agriculture -->
+    <div class="prod-card">
+      <span class="prod-cat-icon">🌾</span>
+      <div class="prod-cat-name" id="cat3-name">Agricultural Irrigation</div>
+      <span class="prod-cat-hindi" id="cat3-hindi">खेती का सामान</span>
+      <ul class="prod-items">
+        <li>Drip Irrigation Systems</li>
+        <li>Sprinkler Systems</li>
+        <li>Main Line & Sub-Main Pipes</li>
+        <li>Micro Tubes & Emitters</li>
+        <li>Filters & Venturi Injectors</li>
+        <li>Agri Water Pumps</li>
+        <li>Fertigation Equipment</li>
+      </ul>
+      <span class="prod-tag">Modern Irrigation Solutions</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-label" id="why-label">Hum Kyun?</div>
+  <h2 class="section-title" id="why-title">Piyush Electricals Ka Farak</h2>
+  <p class="section-desc" id="why-desc">Sirf samaan nahin, sahi salah aur quality guarantee bhi milti hai hamare saath.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-icon">🏆</div>
+      <div class="why-title" id="why1t">Quality Products</div>
+      <p class="why-text" id="why1d">Sirf trusted brands aur tested products. Har item quality-checked hota hai store mein aane se pehle.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-icon">🧠</div>
+      <div class="why-title" id="why2t">Expert Guidance</div>
+      <p class="why-text" id="why2d">Kaunsa wire use karein, kaunsa pipe sahi rahega — sahi salah milegi, free mein.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-icon">📦</div>
+      <div class="why-title" id="why3t">All Under One Roof</div>
+      <p class="why-text" id="why3d">Electrical, plumbing, aur agriculture — teen alag dukaan dhundhne ki zaroorat nahi.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-icon">💰</div>
+      <div class="why-title" id="why4t">Fair Pricing</div>
+      <p class="why-text" id="why4d">Market mein best rates, aur bulk order par special discount bhi available hai.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-bg-box"></div>
+    <div class="about-center">
+      <span class="about-big">PE</span>
+      <div class="about-tagline">Ek Chhatt, Teen Zaroortein</div>
+      <div class="about-chips">
+        <span class="chip">⚡ Electrical</span>
+        <span class="chip">🚿 Plumbing</span>
+        <span class="chip">🌾 Agriculture</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-label" id="about-label">Hamare Baare Mein</div>
+    <h2 class="section-title" id="about-title">Piyush Electricals & Hardware</h2>
+    <p class="about-text" id="about-desc1">
+      <strong>Piyush Electricals & Hardware</strong> aapke liye ek complete hardware solution hai. Chahe aapko ghar mein bijli ka kaam ho, bathroom remodel karna ho, ya apne khet mein modern irrigation lagani ho — hum sab kuch provide karte hain.
+    </p>
+    <p class="about-text" id="about-desc2" style="margin-top: 14px;">
+      Humara goal simple hai: <strong>quality products, honest advice, aur hassle-free shopping</strong>. Aapko alag-alag dukaan jaane ki zaroorat nahi — yahan sab milega.
+    </p>
+    <ul class="about-list">
+      <li id="al1">500+ products ka stock always available</li>
+      <li>Electrical, plumbing aur agriculture experts on-site</li>
+      <li>Bulk orders aur contractors ke liye special rates</li>
+      <li>Top brands jaise Finolex, Havells, Supreme, Jain Irrigation</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Sampark</div>
+  <h2 class="section-title">Aaj Hi Milen Ya Call Karein</h2>
+  <p class="section-desc">Koi bhi sawaal ho — product, price, ya installation — hum help karne ke liye tayar hain.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="c-card">
+        <div class="c-icon">📍</div>
+        <div>
+          <div class="c-title">Dukaan Ka Pata</div>
+          <div class="c-val">Piyush Electricals & Hardware</div>
+          <div class="c-sub">Chimanpura Road, Kotputli, Bakhrana, Rajasthan 303108</div>
+        </div>
+      </div>
+
+      <div class="c-card">
+        <div class="c-icon">📞</div>
+        <div>
+          <div class="c-title">Phone / WhatsApp</div>
+          <div class="c-val"><a href="tel:+919887234327" style="color:inherit;text-decoration:none;">+91 98872 34327</a></div>
+          <div class="c-sub">Mon – Sat: 7:30 AM – 8:00 PM</div>
+        </div>
+      </div>
+
+      <div class="c-card">
+        <div class="c-icon">🕐</div>
+        <div>
+          <div class="c-title">Store Timings</div>
+          <div class="c-val">Monday – Sunday (All Days Open)</div>
+          <div class="c-sub">Mon–Sat: 7:30 AM – 8:00 PM | Sunday: 8:00 AM – 7:00 PM</div>
+        </div>
+      </div>
+
+
+    </div>
+
+    <div class="contact-form">
+      <h3>Message Bhejein</h3>
+      <p>Hum 24 ghante ke andar reply karenge.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Aapka Naam</label>
+          <input type="text" placeholder="Jaise: Ramesh Kumar">
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" placeholder="+91 98765 43210">
+        </div>
+      </div>
+
+      <div class="form-group full">
+        <label>Category</label>
+        <select>
+          <option value="">-- Select --</option>
+          <option>⚡ Electrical Products</option>
+          <option>🚿 Plumbing & Water</option>
+          <option>🌾 Agricultural Irrigation</option>
+          <option>🔧 Hardware & Tools</option>
+          <option>📦 Bulk Order Inquiry</option>
+        </select>
+      </div>
+
+      <div class="form-group full">
+        <label>Aapka Sawaal ya Requirement</label>
+        <textarea rows="4" placeholder="Kya chahiye, kitni quantity, koi bhi details..."></textarea>
+      </div>
+
+      <button class="form-submit" onclick="alert('Shukriya! Hum jald hi aapse sampark karenge.')">
+        ⚡ Message Bhejein
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Piyush <span>Electricals</span> & Hardware</div>
+  <ul class="footer-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Piyush Electricals & Hardware. All rights reserved.</div>
+</footer>
+
+<script>
+const content = {
+  en: {
+    heroBadge: "Trusted Local Store",
+    heroTitle: "Piyush<br><em>Electricals</em><br>& Hardware",
+    heroDesc: "<strong>Electricity, Water & Farm</strong> — three needs, one roof.<br>From electrical fittings to irrigation systems, everything is available here.",
+    btn1: "🔌 View Products",
+    btn2: "📞 Contact Us",
+    statLabel1: "Products", statLabel2: "Years Experience", statLabel3: "Categories",
+    secLabel1: "Our Products", secTitle1: "Three Categories, One Shop",
+    secDesc1: "From home to farm, premium quality products for every need.",
+    cat1: "Electrical Essentials", cat1hi: "Electrical Items",
+    cat2: "Water & Plumbing", cat2hi: "Pipe & Tap Items",
+    cat3: "Agricultural Irrigation", cat3hi: "Farming Items",
+    whyLabel: "Why Us?", whyTitle: "The Piyush Electricals Difference",
+    whyDesc: "Not just products — right advice and quality guarantee too.",
+    why1t: "Quality Products", why1d: "Only trusted brands and tested products. Every item is quality-checked before arriving at the store.",
+    why2t: "Expert Guidance", why2d: "Which wire to use, which pipe is right — get the right advice, free of cost.",
+    why3t: "All Under One Roof", why3d: "Electrical, plumbing, and agriculture — no need to search three different shops.",
+    why4t: "Fair Pricing", why4d: "Best rates in the market, and special discounts available on bulk orders.",
+    aboutLabel: "About Us", aboutTitle: "Piyush Electricals & Hardware",
+    aboutDesc1: "<strong>Piyush Electricals & Hardware</strong> is your complete hardware solution. Whether you need electrical work at home, bathroom renovation, or modern irrigation for your farm — we provide everything.",
+    aboutDesc2: "Our goal is simple: <strong>quality products, honest advice, and hassle-free shopping</strong>. No need to visit different shops — everything is here.",
+    al1: "Stock of 500+ products always available",
+    al2: "Electrical, plumbing and agriculture experts on-site",
+    al3: "Special rates for bulk orders and contractors",
+    al4: "Top brands like Finolex, Havells, Supreme, Jain Irrigation",
+    contactLabel: "Contact", contactTitle: "Visit Us or Call Today",
+    contactDesc: "Any question — product, price, or installation — we are ready to help.",
+    formTitle: "Send a Message",
+    formDesc: "We will reply within 24 hours.",
+    timingsVal: "Monday – Sunday (All Days Open)",
+    timingsSub: "Mon–Sat: 7:30 AM – 8:00 PM | Sunday: 8:00 AM – 7:00 PM",
+    navP: "Products", navW: "Why Us", navA: "About", navC: "Contact",
+    catStrip1: "Electrical", catStrip2: "Plumbing", catStrip3: "Agriculture", catStrip4: "Visit Store",
+  },
+  hi: {
+    heroBadge: "विश्वसनीय स्थानीय दुकान",
+    heroTitle: "पियूष<br><em>इलेक्ट्रिकल्स</em><br>और हार्डवेयर",
+    heroDesc: "<strong>बिजली, पानी और खेत</strong> — तीन जरूरतें, एक छत के नीचे।<br>बिजली के फिटिंग से लेकर सिंचाई प्रणाली तक, सब कुछ यहाँ मिलेगा।",
+    btn1: "🔌 उत्पाद देखें",
+    btn2: "📞 संपर्क करें",
+    statLabel1: "उत्पाद", statLabel2: "वर्षों का अनुभव", statLabel3: "श्रेणियाँ",
+    secLabel1: "हमारे उत्पाद", secTitle1: "तीन श्रेणियाँ, एक दुकान",
+    secDesc1: "घर से खेत तक, हर जरूरत के लिए प्रीमियम गुणवत्ता वाले उत्पाद।",
+    cat1: "बिजली का सामान", cat1hi: "बल्ब, तार, स्विच",
+    cat2: "पानी और प्लंबिंग", cat2hi: "पाइप और नल का सामान",
+    cat3: "कृषि सिंचाई", cat3hi: "खेती का सामान",
+    whyLabel: "हम क्यों?", whyTitle: "पियूष इलेक्ट्रिकल्स का फर्क",
+    whyDesc: "सिर्फ सामान नहीं, सही सलाह और गुणवत्ता की गारंटी भी।",
+    why1t: "गुणवत्ता उत्पाद", why1d: "केवल विश्वसनीय ब्रांड और परीक्षित उत्पाद। हर वस्तु दुकान में आने से पहले जांची जाती है।",
+    why2t: "विशेषज्ञ सलाह", why2d: "कौन सा तार उपयोग करें, कौन सा पाइप सही रहेगा — सही सलाह मिलेगी, मुफ्त में।",
+    why3t: "सब एक छत के नीचे", why3d: "बिजली, प्लंबिंग और कृषि — तीन अलग दुकान खोजने की जरूरत नहीं।",
+    why4t: "उचित मूल्य", why4d: "बाजार में सबसे अच्छे दाम, और थोक ऑर्डर पर विशेष छूट भी उपलब्ध है।",
+    aboutLabel: "हमारे बारे में", aboutTitle: "पियूष इलेक्ट्रिकल्स और हार्डवेयर",
+    aboutDesc1: "<strong>पियूष इलेक्ट्रिकल्स और हार्डवेयर</strong> आपके लिए एक पूर्ण हार्डवेयर समाधान है। चाहे घर में बिजली का काम हो, बाथरूम का नवीनीकरण करना हो, या खेत में आधुनिक सिंचाई लगानी हो — हम सब कुछ प्रदान करते हैं।",
+    aboutDesc2: "हमारा लक्ष्य सरल है: <strong>गुणवत्ता उत्पाद, ईमानदार सलाह और आसान खरीदारी</strong>। अलग-अलग दुकान जाने की जरूरत नहीं — यहाँ सब मिलेगा।",
+    al1: "500+ उत्पादों का स्टॉक हमेशा उपलब्ध",
+    al2: "बिजली, प्लंबिंग और कृषि विशेषज्ञ मौजूद",
+    al3: "थोक ऑर्डर और ठेकेदारों के लिए विशेष दरें",
+    al4: "Finolex, Havells, Supreme, Jain Irrigation जैसे ब्रांड",
+    contactLabel: "संपर्क", contactTitle: "आज ही मिलें या कॉल करें",
+    contactDesc: "कोई भी सवाल हो — उत्पाद, कीमत या इंस्टॉलेशन — हम मदद के लिए तैयार हैं।",
+    formTitle: "संदेश भेजें",
+    formDesc: "हम 24 घंटे में जवाब देंगे।",
+    timingsVal: "सोमवार – रविवार (सभी दिन खुला)",
+    timingsSub: "सोम–शनि: सुबह 7:30 – रात 8:00 | रवि: सुबह 8:00 – शाम 7:00",
+    navP: "उत्पाद", navW: "हम क्यों", navA: "बारे में", navC: "संपर्क",
+    catStrip1: "बिजली", catStrip2: "प्लंबिंग", catStrip3: "कृषि", catStrip4: "दुकान आएं",
+  },
+  hl: {
+    heroBadge: "Trusted Local Dukaan",
+    heroTitle: "Piyush<br><em>Electricals</em><br>& Hardware",
+    heroDesc: "<strong>Bijli, Paani, aur Khet</strong> — teen zaroortein, ek chhatt ke neeche।<br>Electrical fittings se lekar irrigation systems tak, sab kuch milega yahan।",
+    btn1: "🔌 Products Dekhein",
+    btn2: "📞 Sampark Karein",
+    statLabel1: "Products", statLabel2: "Saal ka Anubhav", statLabel3: "Categories",
+    secLabel1: "Hamare Products", secTitle1: "Teen Categories, Ek Dukaan",
+    secDesc1: "Ghar se khet tak, har zaroorat ke liye premium quality products available hain।",
+    cat1: "Electrical Essentials", cat1hi: "Bijli ka Samaan",
+    cat2: "Water & Plumbing", cat2hi: "Pipe aur Nal ka Samaan",
+    cat3: "Agricultural Irrigation", cat3hi: "Kheti ka Samaan",
+    whyLabel: "Hum Kyun?", whyTitle: "Piyush Electricals Ka Farak",
+    whyDesc: "Sirf samaan nahin, sahi salah aur quality guarantee bhi milti hai hamare saath।",
+    why1t: "Quality Products", why1d: "Sirf trusted brands aur tested products। Har item quality-checked hota hai store mein aane se pehle।",
+    why2t: "Expert Guidance", why2d: "Kaunsa wire use karein, kaunsa pipe sahi rahega — sahi salah milegi, free mein।",
+    why3t: "All Under One Roof", why3d: "Electrical, plumbing, aur agriculture — alag-alag dukaan dhundhne ki zaroorat nahi।",
+    why4t: "Fair Pricing", why4d: "Market mein best rates, aur bulk order par special discount bhi available hai।",
+    aboutLabel: "Hamare Baare Mein", aboutTitle: "Piyush Electricals & Hardware",
+    aboutDesc1: "<strong>Piyush Electricals & Hardware</strong> aapke liye ek complete hardware solution hai। Chahe ghar mein bijli ka kaam ho, bathroom remodel karna ho, ya khet mein modern irrigation lagani ho — hum sab kuch provide karte hain।",
+    aboutDesc2: "Humara goal simple hai: <strong>quality products, honest advice, aur hassle-free shopping</strong>। Alag-alag dukaan jaane ki zaroorat nahi — yahan sab milega।",
+    al1: "500+ products ka stock always available",
+    al2: "Electrical, plumbing aur agriculture experts on-site",
+    al3: "Bulk orders aur contractors ke liye special rates",
+    al4: "Top brands jaise Finolex, Havells, Supreme, Jain Irrigation",
+    contactLabel: "Sampark", contactTitle: "Aaj Hi Milen Ya Call Karein",
+    contactDesc: "Koi bhi sawaal ho — product, price, ya installation — hum help karne ke liye tayar hain।",
+    formTitle: "Message Bhejein",
+    formDesc: "Hum 24 ghante ke andar reply karenge।",
+    timingsVal: "Monday – Sunday (Sab Din Khula)",
+    timingsSub: "Mon–Sat: 7:30 AM – 8:00 PM | Sunday: 8:00 AM – 7:00 PM",
+    navP: "Products", navW: "Hum Kyun", navA: "About", navC: "Contact",
+    catStrip1: "Electrical", catStrip2: "Plumbing", catStrip3: "Agriculture", catStrip4: "Dukaan Aayein",
+  }
+};
+
+function setLang(lang) {
+  const c = content[lang];
+  // nav links
+  document.getElementById('nav-products').textContent = c.navP;
+  document.getElementById('nav-why').textContent = c.navW;
+  document.getElementById('nav-about').textContent = c.navA;
+  document.getElementById('nav-contact').textContent = c.navC;
+  // hero
+  document.getElementById('hero-badge-text').textContent = c.heroBadge;
+  document.getElementById('hero-title').innerHTML = c.heroTitle;
+  document.getElementById('hero-desc').innerHTML = c.heroDesc;
+  document.getElementById('btn-products').innerHTML = c.btn1;
+  document.getElementById('btn-contact').innerHTML = c.btn2;
+  document.getElementById('stat-l1').textContent = c.statLabel1;
+  document.getElementById('stat-l2').textContent = c.statLabel2;
+  document.getElementById('stat-l3').textContent = c.statLabel3;
+  // cat strip
+  document.getElementById('cs1').textContent = c.catStrip1;
+  document.getElementById('cs2').textContent = c.catStrip2;
+  document.getElementById('cs3').textContent = c.catStrip3;
+  document.getElementById('cs4').textContent = c.catStrip4;
+  // products section
+  document.getElementById('sec-label1').textContent = c.secLabel1;
+  document.getElementById('sec-title1').textContent = c.secTitle1;
+  document.getElementById('sec-desc1').textContent = c.secDesc1;
+  document.getElementById('cat1-name').textContent = c.cat1;
+  document.getElementById('cat1-hindi').textContent = c.cat1hi;
+  document.getElementById('cat2-name').textContent = c.cat2;
+  document.getElementById('cat2-hindi').textContent = c.cat2hi;
+  document.getElementById('cat3-name').textContent = c.cat3;
+  document.getElementById('cat3-hindi').textContent = c.cat3hi;
+  // why
+  document.getElementById('why-label').textContent = c.whyLabel;
+  document.getElementById('why-title').textContent = c.whyTitle;
+  document.getElementById('why-desc').textContent = c.whyDesc;
+  document.getElementById('why1t').textContent = c.why1t;
+  document.getElementById('why1d').textContent = c.why1d;
+  document.getElementById('why2t').textContent = c.why2t;
+  document.getElementById('why2d').textContent = c.why2d;
+  document.getElementById('why3t').textContent = c.why3t;
+  document.getElementById('why3d').textContent = c.why3d;
+  document.getElementById('why4t').textContent = c.why4t;
+  document.getElementById('why4d').textContent = c.why4d;
+  // about
+  document.getElementById('about-label').textContent = c.aboutLabel;
+  document.getElementById('about-title').textContent = c.aboutTitle;
+  document.getElementById('about-desc1').innerHTML = c.aboutDesc1;
+  document.getElementById('about-desc2').innerHTML = c.aboutDesc2;
+  document.getElementById('al1').textContent = c.al1;
+  document.getElementById('al2').textContent = c.al2;
+  document.getElementById('al3').textContent = c.al3;
+  document.getElementById('al4').textContent = c.al4;
+  // contact
+  document.getElementById('contact-label').textContent = c.contactLabel;
+  document.getElementById('contact-title').textContent = c.contactTitle;
+  document.getElementById('contact-desc').textContent = c.contactDesc;
+  document.getElementById('form-title').textContent = c.formTitle;
+  document.getElementById('form-desc').textContent = c.formDesc;
+  document.getElementById('timings-val').textContent = c.timingsVal;
+  document.getElementById('timings-sub').textContent = c.timingsSub;
+  // active button
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
